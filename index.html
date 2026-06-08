@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduSpark International Pvt. Ltd.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a14;
+    --surface: #0c1526;
+    --card: #101e33;
+    --border: #1a2f4d;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8f4ff;
+    --muted: #7a9bbf;
+    --glow: rgba(0,212,255,0.15);
+    --glow2: rgba(124,58,237,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── ANIMATED BACKGROUND ─── */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .bg-orb1 {
+    position: fixed; width: 700px; height: 700px;
+    top: -200px; left: -200px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+    animation: float1 12s ease-in-out infinite;
+  }
+  .bg-orb2 {
+    position: fixed; width: 600px; height: 600px;
+    bottom: -150px; right: -150px;
+    background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+    animation: float2 15s ease-in-out infinite;
+  }
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,-40px)} }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%;
+    height: 72px;
+    background: rgba(5,10,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(0,212,255,0.4);
+    animation: pulse-logo 3s ease-in-out infinite;
+  }
+  @keyframes pulse-logo { 0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.4)} 50%{box-shadow:0 0 35px rgba(0,212,255,0.7)} }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .logo-sub { font-size: 0.6rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; -webkit-text-fill-color: var(--muted); }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--accent); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 9px 22px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg) !important;
+    border-radius: 8px; font-weight: 600 !important;
+    transition: opacity 0.2s, transform 0.2s !important;
+    -webkit-text-fill-color: var(--bg) !important;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 120px 6% 80px;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .hero-content { max-width: 860px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 100px;
+    font-size: 0.8rem; color: var(--accent); letter-spacing: 1px;
+    text-transform: uppercase; font-weight: 500; margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800; line-height: 1.08;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% 100%; animation: shine 4s linear infinite;
+  }
+  @keyframes shine { 0%{background-position:0%} 100%{background-position:200%} }
+  .hero p {
+    font-size: 1.15rem; color: var(--muted); line-height: 1.7; max-width: 600px; margin: 0 auto 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); border-radius: 10px; font-weight: 700;
+    font-size: 1rem; text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,212,255,0.5); }
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: var(--accent); background: var(--glow); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 60px; margin-top: 72px;
+    animation: fadeUp 0.8s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; z-index: 1; padding: 100px 6%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 560px; margin-bottom: 60px; }
+
+  /* ─── COURSES ─── */
+  #courses { background: var(--surface); }
+  .courses-header { text-align: center; }
+  .courses-header .section-sub { margin: 0 auto 60px; }
+
+  /* Filter Tabs */
+  .filter-tabs {
+    display: flex; justify-content: center; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 50px;
+  }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 100px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--muted); font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--glow); border-color: var(--accent); color: var(--accent);
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .course-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer; position: relative;
+  }
+  .course-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--glow), var(--glow2));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .course-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 60px rgba(0,212,255,0.1); }
+  .course-card:hover::before { opacity: 1; }
+
+  .card-banner {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .card-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, var(--card));
+  }
+  .card-tag {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .tag-hot { background: rgba(245,158,11,0.2); color: var(--accent3); border: 1px solid rgba(245,158,11,0.3); }
+  .tag-new { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+  .tag-pop { background: rgba(124,58,237,0.2); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+
+  .card-body { padding: 22px 22px 26px; position: relative; z-index: 1; }
+  .card-category { font-size: 0.72rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .card-meta { display: flex; gap: 16px; margin-bottom: 18px; }
+  .meta-item { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--muted); }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+  .card-price { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+  .card-price span { font-size: 0.8rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
+  .card-enroll {
+    padding: 9px 18px; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .card-enroll:hover { opacity: 0.88; transform: scale(1.04); }
+
+  .rating { color: var(--accent3); font-size: 0.85rem; }
+
+  /* ─── WHY US ─── */
+  #about { background: var(--bg); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-visual {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 40px; position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
+  }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .feature-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px; border-radius: 12px;
+    border: 1px solid transparent; transition: all 0.25s;
+  }
+  .feature-item:hover { background: var(--glow); border-color: var(--border); }
+  .feat-icon {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .feat-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .feat-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+  .why-content .section-sub { margin-bottom: 32px; }
+  .why-extra { display: flex; flex-direction: column; gap: 12px; }
+  .check-item { display: flex; gap: 10px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+  .check-icon { color: var(--accent); font-size: 1rem; }
+
+  /* ─── INSTRUCTORS ─── */
+  #instructors { background: var(--surface); }
+  .inst-header { text-align: center; }
+  .inst-header .section-sub { margin: 0 auto 60px; }
+  .inst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .inst-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px 24px; text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .inst-card:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .inst-avatar {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+  .inst-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .inst-role { font-size: 0.8rem; color: var(--accent); margin-bottom: 8px; }
+  .inst-exp { font-size: 0.8rem; color: var(--muted); }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--bg); }
+  .testi-header { text-align: center; }
+  .testi-header .section-sub { margin: 0 auto 60px; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--accent2); }
+  .testi-quote { font-size: 2rem; color: var(--accent); line-height: 1; margin-bottom: 12px; }
+  .testi-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-course { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--surface); }
+  .pricing-header { text-align: center; }
+  .pricing-header .section-sub { margin: 0 auto 60px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; }
+  .pricing-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px 32px; text-align: center;
+    transition: transform 0.3s; position: relative; overflow: hidden;
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 50px rgba(0,212,255,0.15);
+    transform: scale(1.04);
+  }
+  .pricing-card.featured::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .pricing-popular {
+    display: inline-block; padding: 4px 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .pricing-plan { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .pricing-price { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; margin: 16px 0 4px; }
+  .pricing-price sup { font-size: 1.5rem; vertical-align: super; }
+  .pricing-per { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
+  .pricing-features { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .pricing-features li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+  .pf-check { color: var(--accent); }
+  .pricing-btn {
+    width: 100%; padding: 13px; border-radius: 10px; font-weight: 700;
+    font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    border: none; transition: all 0.2s;
+  }
+  .pricing-btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .pricing-btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+  .pricing-btn.fill { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg); }
+  .pricing-btn.fill:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ─── CONTACT / ENROLL ─── */
+  #contact { background: var(--bg); }
+  .contact-wrap {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .contact-wrap .section-sub { margin: 0 auto 40px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px; }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%; padding: 12px 16px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--accent); }
+  .form-field select option { background: var(--card); }
+  .form-field textarea { height: 100px; resize: none; }
+  .form-submit {
+    width: 100%; padding: 14px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s, transform 0.2s; margin-top: 8px;
+  }
+  .form-submit:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 60px 6% 30px; position: relative; z-index: 1;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 50px; }
+  .footer-brand .logo { margin-bottom: 16px; display: inline-flex; }
+  .footer-about { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 20px; font-size: 0.95rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.8rem; color: var(--muted); }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--accent); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(5,10,20,0.85); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px; max-width: 500px; width: 90%;
+    transform: scale(0.9); transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
+  .modal-subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.4rem; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  /* ─── SCROLL TO TOP ─── */
+  .scroll-top {
+    position: fixed; bottom: 32px; right: 32px; z-index: 100;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--bg); font-size: 1.1rem; border: none; cursor: pointer;
+    box-shadow: 0 0 20px rgba(0,212,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(10px); transition: all 0.3s;
+  }
+  .scroll-top.show { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 32px; font-size: 1.2rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .why-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .pricing-card.featured { transform: scale(1); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb1"></div>
+<div class="bg-orb2"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">⚡</div>
+    <div>
+      <div class="logo-text">EduSpark</div>
+      <div class="logo-sub">International Pvt. Ltd.</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#instructors">Instructors</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      India's Premier IT Education Platform
+    </div>
+    <h1>Master the Future of<br><span>Technology Today</span></h1>
+    <p>World-class IT courses in AI, Machine Learning, Cloud Computing, Cybersecurity, and more — led by industry experts.</p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#about" class="btn-secondary">Learn More →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">15,000+</div><div class="stat-label">Students Enrolled</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Expert Courses</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Placement Rate</div></div>
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years of Excellence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Premium IT Courses</h2>
+    <p class="section-sub">Industry-aligned programs designed with top recruiters. Earn certifications that matter in the real world.</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-btn active" onclick="filterCourses('all', this)">All Courses</button>
+    <button class="filter-btn" onclick="filterCourses('ai', this)">AI & ML</button>
+    <button class="filter-btn" onclick="filterCourses('cloud', this)">Cloud</button>
+    <button class="filter-btn" onclick="filterCourses('security', this)">Cybersecurity</button>
+    <button class="filter-btn" onclick="filterCourses('data', this)">Data & BI</button>
+    <button class="filter-btn" onclick="filterCourses('dev', this)">Development</button>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid">
+    <!-- Cards injected via JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="why-grid">
+    <div class="why-content">
+      <div class="section-label">Why EduSpark</div>
+      <h2 class="section-title">Learning Built for Real Careers</h2>
+      <p class="section-sub" style="margin-bottom:32px">We bridge the gap between education and employability with live mentorship, hands-on projects, and recruiter partnerships.</p>
+      <div class="why-extra">
+        <div class="check-item"><span class="check-icon">✦</span> Lifetime access to all course materials</div>
+        <div class="check-item"><span class="check-icon">✦</span> Industry-recognized certifications</div>
+        <div class="check-item"><span class="check-icon">✦</span> Dedicated placement support</div>
+        <div class="check-item"><span class="check-icon">✦</span> 1-on-1 mentorship sessions available</div>
+        <div class="check-item"><span class="check-icon">✦</span> Regular doubt-clearing live sessions</div>
+        <div class="check-item"><span class="check-icon">✦</span> Community of 15,000+ tech professionals</div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-icon" style="background:rgba(0,212,255,0.12)">🎯</div>
+          <div><div class="feat-title">Project-Based Learning</div><div class="feat-desc">Build a portfolio of real-world projects that impress employers.</div></div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon" style="background:rgba(124,58,237,0.15)">🧑‍🏫</div>
+          <div><div class="feat-title">Live Expert Mentors</div><div class="feat-desc">Weekly live sessions with professionals from Google, AWS, Infosys & more.</div></div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon" style="background:rgba(245,158,11,0.12)">📜</div>
+          <div><div class="feat-title">Dual Certification</div><div class="feat-desc">EduSpark certificate + preparation for global vendor certifications.</div></div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon" style="background:rgba(34,197,94,0.12)">💼</div>
+          <div><div class="feat-title">Placement Guarantee</div><div class="feat-desc">Dedicated job portal access and career coaching until you're placed.</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<section id="instructors">
+  <div class="inst-header">
+    <div class="section-label">World-Class Faculty</div>
+    <h2 class="section-title">Meet Your Instructors</h2>
+    <p class="section-sub">Learn from professionals who've built products at the world's top tech companies.</p>
+  </div>
+  <div class="inst-grid" id="instructorsGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-header">
+    <div class="section-label">Student Success</div>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Thousands of careers transformed. Here are a few stories.</p>
+  </div>
+  <div class="testi-grid" id="testiGrid"></div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header">
+    <div class="section-label">Flexible Plans</div>
+    <h2 class="section-title">Choose Your Path</h2>
+    <p class="section-sub">Transparent pricing. No hidden fees. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-plan">Starter</div>
+      <div style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">For beginners exploring IT</div>
+      <div class="pricing-price" style="color:var(--text)"><sup>₹</sup>4,999</div>
+      <div class="pricing-per">per course · one-time</div>
+      <ul class="pricing-features">
+        <li><span class="pf-check">✦</span> 1 Course Access</li>
+        <li><span class="pf-check">✦</span> Course Certificate</li>
+        <li><span class="pf-check">✦</span> Community Forum Access</li>
+        <li><span class="pf-check">✦</span> 3-Month Support</li>
+        <li style="opacity:0.4"><span>✦</span> Live Mentorship</li>
+        <li style="opacity:0.4"><span>✦</span> Placement Support</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="openModal('Starter')">Get Started</button>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-popular">Most Popular</div>
+      <div class="pricing-plan">Professional</div>
+      <div style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">For serious career changers</div>
+      <div class="pricing-price" style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent"><sup style="-webkit-text-fill-color:var(--accent)">₹</sup>14,999</div>
+      <div class="pricing-per">per course · one-time</div>
+      <ul class="pricing-features">
+        <li><span class="pf-check">✦</span> 1 Course + 2 Add-ons</li>
+        <li><span class="pf-check">✦</span> Dual Certification</li>
+        <li><span class="pf-check">✦</span> Community + Projects</li>
+        <li><span class="pf-check">✦</span> 12-Month Support</li>
+        <li><span class="pf-check">✦</span> Weekly Live Sessions</li>
+        <li><span class="pf-check">✦</span> Placement Assistance</li>
+      </ul>
+      <button class="pricing-btn fill" onclick="openModal('Professional')">Enroll Now</button>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-plan">Enterprise</div>
+      <div style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">For teams & organizations</div>
+      <div class="pricing-price" style="color:var(--accent3)"><sup style="color:var(--accent3)">₹</sup>Custom</div>
+      <div class="pricing-per">volume licensing</div>
+      <ul class="pricing-features">
+        <li><span class="pf-check">✦</span> Unlimited Courses</li>
+        <li><span class="pf-check">✦</span> All Certifications</li>
+        <li><span class="pf-check">✦</span> Dedicated LMS Portal</li>
+        <li><span class="pf-check">✦</span> 24/7 Priority Support</li>
+        <li><span class="pf-check">✦</span> 1-on-1 Mentorship</li>
+        <li><span class="pf-check">✦</span> Full Placement Drive</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="openModal('Enterprise')">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-label" style="text-align:center">Get Started</div>
+    <h2 class="section-title" style="text-align:center">Ready to Level Up?</h2>
+    <p class="section-sub">Fill out the form and our counsellor will reach you within 24 hours to help you choose the right course.</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field"><label>Full Name</label><input type="text" placeholder="Rahul Sharma"></div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="rahul@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="form-field"><label>Course Interest</label>
+          <select>
+            <option>Select a Course</option>
+            <option>Artificial Intelligence</option>
+            <option>Machine Learning</option>
+            <option>Business Intelligence (AI BI)</option>
+            <option>Cloud Computing (AWS/Azure/GCP)</option>
+            <option>Cybersecurity</option>
+            <option>Data Science & Analytics</option>
+            <option>Full Stack Development</option>
+            <option>DevOps & MLOps</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field"><label>Message (Optional)</label><textarea placeholder="Tell us about your background and goals..."></textarea></div>
+      <button class="form-submit" onclick="handleSubmit()">Request Free Counselling Session →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="text-decoration:none;display:inline-flex">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <div class="logo-text">EduSpark</div>
+          <div class="logo-sub">International Pvt. Ltd.</div>
+        </div>
+      </a>
+      <p class="footer-about">India's premier IT education platform. Empowering careers through world-class technology education since 2012.</p>
+      <div class="socials">
+        <a class="social-btn" href="#">in</a>
+        <a class="social-btn" href="#">𝕏</a>
+        <a class="social-btn" href="#">f</a>
+        <a class="social-btn" href="#">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul class="footer-links">
+        <li><a href="#">Artificial Intelligence</a></li>
+        <li><a href="#">Machine Learning</a></li>
+        <li><a href="#">Cloud Computing</a></li>
+        <li><a href="#">Cybersecurity</a></li>
+        <li><a href="#">Data Science</a></li>
+        <li><a href="#">Full Stack Dev</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Faculty</a></li>
+        <li><a href="#">Placements</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="#">📍 Pune, Maharashtra</a></li>
+        <li><a href="#">📞 +91 20 4567 8900</a></li>
+        <li><a href="#">✉ hello@eduspark.in</a></li>
+        <li><a href="#" style="margin-top:8px">Help Center</a></li>
+        <li><a href="#">Student Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 EduSpark International Pvt. Ltd. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-title" id="modalTitle">Enroll Now</div>
+    <div class="modal-subtitle" id="modalSubtitle">You're one step away from transforming your career.</div>
+    <div class="contact-form" style="margin-top:0">
+      <div class="form-field"><label>Full Name</label><input type="text" placeholder="Your Name"></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-field"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <button class="form-submit" onclick="handleModalSubmit()">Confirm Enrollment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ─── COURSE DATA ───
+const courses = [
+  { id:'ai', emoji:'🤖', color:'#00d4ff', bg:'rgba(0,212,255,0.08)', tag:'Hot', tagClass:'tag-hot',
+    category:'Artificial Intelligence', title:'Artificial Intelligence & Deep Learning',
+    desc:'Master neural networks, NLP, computer vision, and deploy production AI systems.',
+    duration:'6 months', students:'3.2K', rating:'4.9', price:'₹24,999', old:'₹34,999' },
+  { id:'ai', emoji:'🧠', color:'#a78bfa', bg:'rgba(124,58,237,0.1)', tag:'New', tagClass:'tag-new',
+    category:'Machine Learning', title:'Machine Learning Mastery',
+    desc:'Supervised, unsupervised & reinforcement learning with scikit-learn, TensorFlow & PyTorch.',
+    duration:'5 months', students:'2.8K', rating:'4.8', price:'₹19,999', old:'₹28,000' },
+  { id:'data', emoji:'📊', color:'#f59e0b', bg:'rgba(245,158,11,0.08)', tag:'Hot', tagClass:'tag-hot',
+    category:'Business Intelligence', title:'AI-Powered Business Intelligence',
+    desc:'Power BI, Tableau, advanced analytics & AI-driven dashboards for enterprise decisions.',
+    duration:'4 months', students:'1.9K', rating:'4.7', price:'₹16,999', old:'₹22,000' },
+  { id:'cloud', emoji:'☁️', color:'#60a5fa', bg:'rgba(96,165,250,0.08)', tag:'Popular', tagClass:'tag-pop',
+    category:'Cloud Computing', title:'AWS / Azure / GCP — Triple Cloud',
+    desc:'Architect and deploy scalable cloud solutions on all three major platforms. Cert-prep included.',
+    duration:'6 months', students:'4.1K', rating:'4.9', price:'₹22,999', old:'₹32,000' },
+  { id:'security', emoji:'🛡️', color:'#34d399', bg:'rgba(52,211,153,0.08)', tag:'New', tagClass:'tag-new',
+    category:'Cybersecurity', title:'Ethical Hacking & Cybersecurity',
+    desc:'Penetration testing, threat modeling, SOC operations, and CEH/CISSP preparation.',
+    duration:'5 months', students:'2.2K', rating:'4.8', price:'₹21,999', old:'₹29,999' },
+  { id:'data', emoji:'📈', color:'#f472b6', bg:'rgba(244,114,182,0.08)', tag:'Popular', tagClass:'tag-pop',
+    category:'Data Science', title:'Data Science & Analytics',
+    desc:'Python, R, statistics, EDA, ML pipelines — from raw data to business insights.',
+    duration:'5 months', students:'3.5K', rating:'4.9', price:'₹18,999', old:'₹26,000' },
+  { id:'dev', emoji:'💻', color:'#fb923c', bg:'rgba(251,146,60,0.08)', tag:'Hot', tagClass:'tag-hot',
+    category:'Full Stack Development', title:'Full Stack Web Development',
+    desc:'React, Node.js, MongoDB, REST APIs, Docker — build and ship complete web applications.',
+    duration:'7 months', students:'5.0K', rating:'4.8', price:'₹17,999', old:'₹24,000' },
+  { id:'cloud', emoji:'⚙️', color:'#818cf8', bg:'rgba(129,140,248,0.08)', tag:'New', tagClass:'tag-new',
+    category:'DevOps & MLOps', title:'DevOps & MLOps Engineering',
+    desc:'CI/CD, Kubernetes, Docker, model deployment, monitoring, and automation pipelines.',
+    duration:'4 months', students:'1.5K', rating:'4.7', price:'₹20,999', old:'₹28,000' },
+  { id:'ai', emoji:'🔮', color:'#2dd4bf', bg:'rgba(45,212,180,0.08)', tag:'New', tagClass:'tag-new',
+    category:'Generative AI', title:'Generative AI & LLM Engineering',
+    desc:'Prompt engineering, fine-tuning LLMs, RAG pipelines, and building AI-powered apps.',
+    duration:'3 months', students:'1.2K', rating:'4.9', price:'₹15,999', old:'₹21,000' },
+];
+
+function renderCourses(filter) {
+  const grid = document.getElementById('coursesGrid');
+  const filtered = filter === 'all' ? courses : courses.filter(c => c.id === filter);
+  grid.innerHTML = filtered.map(c => `
+    <div class="course-card">
+      <div class="card-banner" style="background:${c.bg}">
+        <span style="position:relative;z-index:2">${c.emoji}</span>
+        <span class="card-tag ${c.tagClass}">${c.tag}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${c.category}</div>
+        <div class="card-title">${c.title}</div>
+        <div class="card-desc">${c.desc}</div>
+        <div class="card-meta">
+          <div class="meta-item">⏱ ${c.duration}</div>
+          <div class="meta-item">👥 ${c.students} students</div>
+          <div class="meta-item rating">★ ${c.rating}</div>
+        </div>
+        <div class="card-footer">
+          <div><span class="card-price">${c.price}<span>/course</span></span><span class="old-price">${c.old}</span></div>
+          <button class="card-enroll" onclick="openModal('${c.title}')">Enroll</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCourses(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCourses(filter);
+}
+
+renderCourses('all');
+
+// ─── INSTRUCTORS ───
+const instructors = [
+  { emoji:'👨‍💻', name:'Dr. Arjun Mehta', role:'AI & ML Lead', exp:'Ex-Google Brain · 14 yrs' },
+  { emoji:'👩‍🔬', name:'Priya Nair', role:'Data Science Expert', exp:'Ex-Microsoft · 11 yrs' },
+  { emoji:'👨‍🏫', name:'Rohan Desai', role:'Cloud Architect', exp:'AWS Certified · 12 yrs' },
+  { emoji:'👩‍💼', name:'Sneha Kulkarni', role:'Cybersecurity Analyst', exp:'CISSP Certified · 9 yrs' },
+  { emoji:'🧑‍🚀', name:'Vikram Joshi', role:'DevOps Engineer', exp:'Ex-Infosys · 10 yrs' },
+  { emoji:'👩‍🏫', name:'Ananya Rao', role:'Full Stack Dev', exp:'Ex-Flipkart · 8 yrs' },
+  { emoji:'👨‍🔬', name:'Karan Sharma', role:'Gen AI Specialist', exp:'OpenAI Alumni · 6 yrs' },
+  { emoji:'👩‍💻', name:'Meera Pillai', role:'BI & Analytics', exp:'Ex-Deloitte · 10 yrs' },
+];
+
+document.getElementById('instructorsGrid').innerHTML = instructors.map(i => `
+  <div class="inst-card">
+    <div class="inst-avatar">${i.emoji}</div>
+    <div class="inst-name">${i.name}</div>
+    <div class="inst-role">${i.role}</div>
+    <div class="inst-exp">${i.exp}</div>
+  </div>
+`).join('');
+
+// ─── TESTIMONIALS ───
+const testimonials = [
+  { text:'EduSpark\'s AI/ML course completely transformed my career. I landed a role at a top MNC with a 3x salary hike within 2 months of completing the course.', name:'Amit Verma', course:'AI & ML · Placed at TCS Digital', avatar:'😊' },
+  { text:'The Cloud Computing track is incredibly thorough. The instructors bring real-world problems and the hands-on labs are exactly what interviews test you on.', name:'Divya Shetty', course:'Cloud Computing · Placed at Wipro', avatar:'🙂' },
+  { text:'I was a complete beginner in Cybersecurity. EduSpark gave me structured guidance, live sessions, and placement support. Now I\'m a security analyst!', name:'Raj Patil', course:'Cybersecurity · Placed at HCL', avatar:'😄' },
+  { text:'The Gen AI course is cutting-edge. I built a full RAG pipeline as my capstone project which directly impressed my interviewer at my current company.', name:'Kavya Menon', course:'Gen AI · Placed at Persistent Systems', avatar:'🤩' },
+  { text:'Quality of instruction is unmatched. The Data Science curriculum is deeply practical — you\'re building dashboards and models from day one.', name:'Suresh Kumar', course:'Data Science · Placed at Mu Sigma', avatar:'👍' },
+  { text:'EduSpark\'s placement team is phenomenal. They prepped me thoroughly for interviews and my profile was shared directly with HR contacts they have.', name:'Nisha Gupta', course:'Full Stack Dev · Placed at Capgemini', avatar:'🌟' },
+];
+
+document.getElementById('testiGrid').innerHTML = testimonials.map(t => `
+  <div class="testi-card">
+    <div class="testi-quote">"</div>
+    <p class="testi-text">${t.text}</p>
+    <div class="testi-author">
+      <div class="testi-avatar">${t.avatar}</div>
+      <div><div class="testi-name">${t.name}</div><div class="testi-course">${t.course}</div></div>
+    </div>
+  </div>
+`).join('');
+
+// ─── MODAL ───
+function openModal(plan) {
+  document.getElementById('modalTitle').textContent = plan.length > 20 ? 'Enroll in Course' : plan + ' Plan';
+  document.getElementById('modalSubtitle').textContent = plan.length > 20 ? `Enrolling in: ${plan}` : `You chose the ${plan} plan. Let\'s get you started!`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) { if(e.target === document.getElementById('modalOverlay')) closeModalBtn(); }
+function closeModalBtn() { document.getElementById('modalOverlay').classList.remove('open'); }
+function handleModalSubmit() { alert('🎉 Enrollment request submitted! Our team will contact you within 24 hours.'); closeModalBtn(); }
+
+// ─── CONTACT FORM ───
+function handleSubmit() { alert('✅ Request received! A counsellor will reach you within 24 hours.'); }
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// ─── SCROLL TOP ───
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ─── SCROLL REVEAL ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; } });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.course-card, .inst-card, .testi-card, .pricing-card, .feature-item').forEach(el => {
+  el.style.opacity = 0; el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
